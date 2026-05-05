@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal Instagram Caption Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ AI Caption Generator</h1>
+            <p>Generate perfect Instagram captions in seconds.</p>
+        </header>
+
+        <main>
+            <div class="glass-card">
+                <form id="generator-form">
+                    <div class="form-group image-upload-group">
+                        <label for="image-upload" class="upload-label">
+                            <span id="upload-text">📸 Click to upload image</span>
+                            <img id="image-preview" alt="Preview" style="display: none;">
+                        </label>
+                        <input type="file" id="image-upload" name="image" accept="image/*" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="background">Background Context</label>
+                            <select id="background" name="background">
+                                <option value="city">City</option>
+                                <option value="nature">Nature</option>
+                                <option value="beach">Beach</option>
+                                <option value="indoor">Indoor</option>
+                                <option value="party">Party</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="e.g. Paris, Tokyo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyword">Keywords / Tags</label>
+                        <input type="text" id="keyword" name="keyword" placeholder="e.g. vacation, aesthetic" required>
+                    </div>
+
+                    <button type="submit" id="generate-btn">
+                        <span class="btn-text">Generate Caption</span>
+                        <div class="spinner" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div id="result-card" class="glass-card result-card" style="display: none;">
+                <h2>Your Caption is Ready! 🎉</h2>
+                <div class="emotion-badge">Detected Emotion: <span id="detected-emotion"></span></div>
+                <div class="caption-container">
+                    <p id="generated-caption"></p>
+                </div>
+                <button id="copy-btn" class="secondary-btn">📋 Copy to Clipboard</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
